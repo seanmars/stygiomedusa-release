@@ -1,5 +1,29 @@
 # Stygiomedusa
 
+## [0.19.0] - 2026-12-17
+
+### 新增
+
+- 新的分析視窗: 顯示 request, session, input, output, cache write, cache read 六個指標與每日 timeline, 在 timeline 上拖曳可選取日期範圍. 可依 source, agent, model, reasoning effort, CLI version, skill 與 tool 交叉篩選, 篩選條件以 chip 顯示. 下方列出 session; 點選後顯示該 session 的用量 (含與不含 subagent, 依 agent 與 model 分開) 與 tool, skill 的次數.
+- 分析視窗可以把本機資料匯出成檔案, 也可以匯入匯出檔併入目前的資料. 「重新匯入」立即讀取新的紀錄.
+
+### 變更
+
+- 分析視窗取代原本的用量頁, 活動頁, 時間軸與熱力圖. popup 的「開啟分析」只開啟視窗, 不再帶入 popup 的篩選.
+- 用量與活動改由新的 ingest 讀取: 每個紀錄檔只讀一次, 同時產生用量, 活動與分析資料. popup 的用量與活動數字不變.
+- 本機資料庫保存 Claude Code 的 session 標題, 以及 Claude Code, Codex 與 Antigravity 的 project 完整路徑, 用來在分析視窗辨識 session. 仍不保存 prompt, tool 的輸入與輸出.
+- 第一次啟動新版時會重讀所有紀錄檔, 為既有紀錄補上新的欄位.
+
+### 修正
+
+- 價格表載入前讀到的紀錄, 在價格表可用後自動補上金額.
+- `claude -p --output-format stream-json` 的串流分在兩次讀取時, 不再遺失後半的用量.
+
+### 內部調整
+
+- tokscale 只用於估價, 不再解析紀錄檔. 移除 ECharts 依賴.
+- 移除多機同步的資料基礎 (device 身分, origin, seq, 簽章) 與 ed25519-dalek, postcard 依賴. 資料庫升級時重建用量, 活動與 quota 樣本表.
+
 ## [0.18.2] - 2026-12-15
 
 ### 內部調整
@@ -391,6 +415,7 @@
 - 修正啟動後第一次開啟 popup 時立刻關閉的問題.
 - Tray 圖示收在溢位區時, 從右鍵選單開啟設定改以游標位置定位 popup.
 
+[0.19.0]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.0
 [0.18.2]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.2
 [0.18.1]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.1
 [0.18.0]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.0
