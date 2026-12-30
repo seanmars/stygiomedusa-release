@@ -1,5 +1,17 @@
 # Stygiomedusa
 
+## [0.19.2] - 2026-12-30
+
+### 變更
+
+- 大幅降低背景的 CPU 用量. 有 session 正在寫入時只讀變動的檔案, 不再每 3 秒檢查全部紀錄檔; popup 隱藏與分析視窗最小化時不再查詢, 顯示時才更新.
+- 分析視窗開啟時, 有新紀錄後最多每 30 秒自動更新一次. 改變篩選與「重新匯入」仍立即更新.
+- 大量紀錄的首次匯入改為分批讀取與寫入, 記憶體用量不再隨紀錄檔的大小增加. popup 隱藏時釋放 WebView 的記憶體.
+
+### 修正
+
+- 更新配額時, 計算每 1% 對應用量的時間不再隨累積的紀錄增加.
+
 ## [0.19.1] - 2026-12-30
 
 ### 變更
@@ -426,6 +438,7 @@
 - 修正啟動後第一次開啟 popup 時立刻關閉的問題.
 - Tray 圖示收在溢位區時, 從右鍵選單開啟設定改以游標位置定位 popup.
 
+[0.19.2]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.2
 [0.19.1]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.1
 [0.19.0]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.0
 [0.18.2]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.2
