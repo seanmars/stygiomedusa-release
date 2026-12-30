@@ -1,5 +1,16 @@
 # Stygiomedusa
 
+## [0.19.1] - 2026-12-30
+
+### 變更
+
+- 配額卡的更新鈕永遠可以點擊, 不再受最小間隔與 429 限制, 未設定時也會顯示. 自動更新的間隔不變.
+
+### 修正
+
+- 新版 Antigravity CLI 變更登入憑證的名稱後, Antigravity 配額不再誤判為未設定.
+- Antigravity CLI 逾時後改為暫停 30 分鐘再重試, 不需要重新啟動 app.
+
 ## [0.19.0] - 2026-12-17
 
 ### 新增
@@ -415,6 +426,7 @@
 - 修正啟動後第一次開啟 popup 時立刻關閉的問題.
 - Tray 圖示收在溢位區時, 從右鍵選單開啟設定改以游標位置定位 popup.
 
+[0.19.1]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.1
 [0.19.0]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.19.0
 [0.18.2]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.2
 [0.18.1]: https://github.com/seanmars/stygiomedusa-release/releases/tag/v0.18.1
